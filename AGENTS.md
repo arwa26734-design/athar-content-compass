@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ATHAR architecture
+
+- Keep all persistent data in the client-managed external MySQL database; never enable Lovable Cloud or add Supabase for this project.
+- The standalone Node.js/Express API lives in `backend/`; the React frontend talks to it through `VITE_API_URL`, not through Worker-side MySQL drivers.
+- `backend/database/schema.sql` is the source of the MySQL schema and initial editorial content; keep frontend starter content aligned with it for the unconnected read-only preview.
+- Public content reads use `publicSiteQueryOptions`; admin mutations go through `src/lib/api.ts` and invalidate the affected query keys.
+- Keep authorization on the API as well as in the UI: admins manage users/settings and delete; editors manage content without deletion.
+
