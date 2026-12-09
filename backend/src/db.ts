@@ -7,6 +7,10 @@ export function getPool(): Pool {
   if (!pool) {
     pool = mysql.createPool({
       ...getConfig().database,
+      ssl:
+        process.env.DB_SSL === "true"
+          ? { minVersion: "TLSv1.2" }
+          : undefined,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -15,6 +19,7 @@ export function getPool(): Pool {
       charset: "utf8mb4",
     });
   }
+
   return pool;
 }
 
